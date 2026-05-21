@@ -11,21 +11,51 @@ class SignupController extends GetxController {
       TextEditingController().obs;
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final RxBool loadingicon = false.obs;
+
   void onsigup() async {
     try {
       loadingicon.value = true;
       await _auth.createUserWithEmailAndPassword(
-          email: emailcontroller.value.text.toString(),
-          password: passwordcontroller.value.text.toString());
-      // .then((ee) {
-      Get.off(const HomeScreen());
+        email: emailcontroller.value.text.trim(),
+        password: passwordcontroller.value.text,
+      );
       loadingicon.value = false;
-      Get.snackbar('Yeahoo', 'Siged Up');
-      Userprefrences().onsave(_auth.currentUser!.uid);
-      // });
+      await Userprefrences().onsave(_auth.currentUser!.uid);
+      Get.offAll(() => const HomeScreen());
+      _toast('Account created!', isError: false);
     } on FirebaseAuthException catch (e) {
-      Get.snackbar('error', e.code);
       loadingicon.value = false;
+      _toast(_messageFor(e.code), isError: true);
     }
+  }
+
+  String _messageFor(String code) {
+    switch (code) {
+      case 'email-already-in-use':
+        return 'An account already exists with this email';
+      case 'invalid-email':
+        return 'Email format is invalid';
+      case 'weak-password':
+        return 'Password is too weak (use 6+ characters)';
+      case 'operation-not-allowed':
+        return 'Email sign-up is disabled in Firebase Console';
+      default:
+        return code;
+    }
+  }
+
+  void _toast(String message, {required bool isError}) {
+    final ctx = Get.context;
+    if (ctx == null) return;
+    ScaffoldMessenger.of(ctx).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: isError ? Colors.red.shade600 : Colors.green.shade600,
+        behavior: SnackBarBehavior.floating,
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        margin: const EdgeInsets.all(16),
+      ),
+    );
   }
 }

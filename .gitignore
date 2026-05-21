@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+
+# Build outputs
+*.apk
+*.aab
+*.ipa
+build/
+
+# Android signing
+*.jks
+*.keystore
+key.properties
+
+# iOS / CocoaPods
+Pods/
+*.xcuserstate
+
+# Firebase secrets — each platform's config must be added locally
+**/google-services.json
+**/GoogleService-Info.plist
+**/lib/firebase_options.dart
+.firebaserc
+
+# Local environment
+.env
+.env.*
+local.properties
+**/android/local.properties
+
+# IDE
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# Python venvs
+.venv/
+venv/
+
+# Logs
+*.log

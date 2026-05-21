@@ -21,13 +21,14 @@ class FriendModelAdapter extends TypeAdapter<FriendModel> {
       fields[1] as String?,
       fields[2] as String?,
       fields[3] as String?,
+      memories: (fields[4] as List?)?.cast<Uint8List>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, FriendModel obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.friendImage)
       ..writeByte(1)
@@ -35,7 +36,9 @@ class FriendModelAdapter extends TypeAdapter<FriendModel> {
       ..writeByte(2)
       ..write(obj.friendNumber)
       ..writeByte(3)
-      ..write(obj.desc);
+      ..write(obj.desc)
+      ..writeByte(4)
+      ..write(obj.memories);
   }
 
   @override

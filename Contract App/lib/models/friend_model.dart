@@ -3,10 +3,8 @@ import 'package:hive/hive.dart';
 
 part 'friend_model.g.dart';
 
-
 @HiveType(typeId: 0)
-class FriendModel {
-
+class FriendModel extends HiveObject {
   @HiveField(0)
   Uint8List? friendImage;
 
@@ -19,10 +17,14 @@ class FriendModel {
   @HiveField(3)
   String? desc;
 
+  @HiveField(4)
+  List<Uint8List>? memories;
+
   FriendModel(
     this.friendImage,
     this.friendName,
     this.friendNumber,
-    this.desc,
-  );
+    this.desc, {
+    this.memories,
+  });
 }

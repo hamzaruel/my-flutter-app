@@ -1,7 +1,8 @@
 import 'package:amina_project/utils/shared_pref.dart';
-import 'package:amina_project/views/auth_views/login.dart';
+import 'package:amina_project/views/auth_views/auth_landing.dart';
 import 'package:amina_project/views/screens/home_screen.dart';
 
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 class SplashController extends GetxController {
@@ -9,18 +10,16 @@ class SplashController extends GetxController {
 
   @override
   void onInit() {
-    up.getuers().then((value) {
-      if (value == null) {
-        Get.to(Login());
-      } else {
-        Future.delayed(const Duration(seconds: 3), () {
-          Get.off(
-            () => HomeScreen(),
-          );
-        });
-      }
-    });
-
     super.onInit();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(const Duration(seconds: 2), () async {
+        final value = await up.getuers();
+        if (value == null) {
+          Get.offAll(() => const AuthLanding());
+        } else {
+          Get.offAll(() => const HomeScreen());
+        }
+      });
+    });
   }
 }
